@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Таємниці цифрового всесвіту</title>
+<meta name="claude:search" content="Квест з інформатики для 4 класу про цифрові пристрої та Інтернет. Тести, відповідність, філворди, ситуації та гра «Фейк чи Факт» у космічному оформленні.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#eef0ff;--card:#fff;--ink:#1d1b4b;--a:#5b3fd1;--y:#ffc83d;--ok:#c9f2d8;--no:#ffd5d5;--line:#c8c6ee}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12103a;--card:#201d55;--ink:#f1f0ff;--a:#8f75ff;--ok:#175c3b;--no:#7a2b3c;--line:#46429a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}h1{font-weight:900;font-size:clamp(28px,7vw,44px);line-height:1.1;margin:8px 0}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+button{cursor:pointer}button:disabled{cursor:default}:focus-visible{outline:3px solid var(--y)}
+.main{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+.ok{background:var(--ok)}.no{background:var(--no)}.col{display:grid;gap:8px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.map button{border-radius:50px;min-height:74px}.map button:disabled{opacity:.45}
+.pair{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}.pair select{max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;max-width:430px;margin:auto}
+.grid button{padding:0;aspect-ratio:1;border-radius:7px;font-weight:900}.grid .sel{background:var(--y);color:#1d1b4b}
+input{max-width:100%}footer{text-align:center;font-size:14px;padding:16px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<footer>Створено © Людмила Дроненко</footer>
+<script>
+const D=[
+{name:'🪐 Планета пристроїв',
+test:[['Який пристрій виводить зображення на екран?',['Монітор','Миша','Мікрофон'],0],['Що є пристроєм введення?',['Принтер','Клавіатура','Колонки'],1],['Де комп’ютер обробляє інформацію?',['У процесорі','У навушниках','У килимку'],0],['Який пристрій друкує на папері?',['Сканер','Принтер','Вебкамера'],1]],
+pairs:[['Мікрофон','записує голос'],['Сканер','переносить малюнок з паперу в комп’ютер'],['Навушники','дають слухати звук'],['Миша','керує вказівником'],['Флешка','зберігає й переносить файли']],
+words:['МОНІТОР','ПРИНТЕР','СКАНЕР','ПЛАНШЕТ','КАМЕРА','МИША'],
+sit:[['Ти п’єш сік за комп’ютером. Що зробиш?',['Поставлю склянку біля клавіатури','Відставлю напій подалі від техніки'],1,'Рідина може зіпсувати пристрій.'],['Зарядний кабель пошкоджений.',['Не користуватимуся й скажу дорослим','Обмотаю сам і ввімкну'],0,'Пошкоджений кабель небезпечний.'],['Очі втомилися від екрана.',['Пограю ще годинку','Зроблю перерву та гімнастику для очей'],1,'Очам потрібен відпочинок.']],
+fake:[['Смартфон — це теж комп’ютер.',1,'Він отримує, обробляє, зберігає та передає дані.'],['Принтер є пристроєм введення.',0,'Принтер виводить інформацію.'],['Екран планшета може і показувати, і приймати команди.',1,'Сенсорний екран — це і виведення, і введення.'],['Комп’ютер можна мити водою.',0,'Техніку протирають сухою або спеціальною серветкою, вимкнувши її.']]},
+{name:'🌐 Галактика Інтернет',
+test:[['Що таке Інтернет?',['Всесвітня комп’ютерна мережа','Програма для малювання','Вид принтера'],0],['Якою програмою переглядають вебсторінки?',['Калькулятор','Браузер','Блокнот'],1],['Який пароль найнадійніший?',['12345','Твоє ім’я','Ko7!zirka#Lis'],2],['Кому можна повідомити свій пароль?',['Батькам','Новому другові з гри','Усім у класі'],0]],
+pairs:[['Браузер','відкриває вебсторінки'],['Пошукова система','знаходить інформацію за запитом'],['Вебсайт','кілька пов’язаних сторінок'],['Електронна пошта','надсилає листи через мережу'],['Пароль','захищає обліковий запис']],
+words:['БРАУЗЕР','МЕРЕЖА','ПАРОЛЬ','ПОШУК','САЙТ','ЛИСТ'],
+sit:[['Незнайомець у грі просить твою адресу.',['Напишу, він здається добрим','Не відповім і розповім дорослим'],1,'Особисті дані не повідомляють незнайомцям.'],['З’явилося вікно: «Ти виграв телефон! Натисни!»',['Закрию й покажу дорослим','Швидко натисну'],0,'Так часто заманюють шахраї.'],['Однокласника ображають у чаті.',['Приєднаюся','Підтримаю його й повідомлю дорослих'],1,'Кібербулінг не можна замовчувати.']],
+fake:[['Усе, що написано в Інтернеті, — правда.',0,'Інформацію треба перевіряти в кількох надійних джерелах.'],['Перед тим як викласти фото друга, слід запитати його дозволу.',1,'Кожен має право вирішувати щодо своїх фото.'],['Видалене з мережі зникає назавжди й усюди.',0,'Хтось міг уже зберегти копію.'],['Віруси можуть потрапити на пристрій із завантаженим файлом.',1,'Завантажуй лише з дозволу дорослих.']]}];
+const T=['📝 Тест','🔗 Відповідність','🔤 Філворд','🧭 Ситуації','🕵️ Фейк чи Факт'];
+const app=document.getElementById('app'),done={};
+const mix=a=>[...a].sort(()=>Math.random()-.5);
+function el(tag,text,cls,parent){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e}
+function btn(t,p,f,c){const b=el('button',t,c,p);b.type='button';b.onclick=f;return b}
+function map(){
+app.innerHTML='';el('h1','Таємниці цифрового всесвіту','',app);
+const n=Object.keys(done).length;
+el('p','Юний досліднику! Всесвіт втратив 10 кристалів знань. Проходь станції по черзі та поверни їх.','',app);
+el('p','💎 Зібрано: '+n+' із 10','',app);
+D.forEach((s,i)=>{const c=el('section','','card',app);el('h2','Розділ '+(i+1)+'. '+s.name,'',c);const m=el('div','','map',c);
+T.forEach((t,j)=>{const k=i*5+j;const b=btn((done[k]!==undefined?'💎 ':'')+t,m,()=>play(i,j));b.disabled=k>0&&done[k-1]===undefined&&done[k]===undefined})});
+if(n===10){const c=el('div','','card',app);el('h2','🏆 Всесвіт врятовано!','',c);const sum=Object.values(done).reduce((a,b)=>a+b,0);
+el('p','Напиши своє ім’я, щоб отримати звання.','',c);const inp=el('input','','',c);inp.placeholder='Ім’я';const out=el('h3','','',c);
+inp.oninput=()=>out.textContent=inp.value&&inp.value+' — Хранитель цифрового всесвіту! ⭐ '+sum+' балів'}
+btn('Почати квест заново',el('p','','',app),()=>{for(const k in done)delete done[k];map()})}
+function play(i,j){
+const s=D[i];app.innerHTML='';btn('← Карта квесту',app,map);el('h2',s.name+': '+T[j],'',app);const c=el('div','','card',app);
+const finish=(score,max)=>{const k=i*5+j;done[k]=Math.max(done[k]||0,score);const r=el('div','','card',app);el('h3','💎 Кристал здобуто! Бали: '+score+' із '+max,'',r);btn('Повернутися на карту',r,map,'main');r.scrollIntoView({behavior:'smooth',block:'nearest'})};
+if(j===1){const opts=mix(s.pairs.map(p=>p[1]));const sels=s.pairs.map(p=>{const r=el('div','','pair',c);el('b',p[0],'',r);const q=el('select','','',r);q.add(new Option('обери…',''));opts.forEach(o=>q.add(new Option(o,o)));return q});
+let first=null;const msg=el('p','','',c);
+const b=btn('Перевірити',c,()=>{let ok=0;sels.forEach((q,n)=>{const g=q.value===s.pairs[n][1];ok+=g;q.className=g?'ok':'no'});if(first===null)first=ok;if(ok===5){b.disabled=true;finish(first,5)}else msg.textContent='Правильно '+ok+' із 5. Виправ червоні й перевір ще раз.'},'main');return}
+if(j===2){words(s.words,c,finish);return}
+const list=j===0?s.test:j===3?s.sit:s.fake;let n=0,score=0;
+(function next(){c.innerHTML='';const q=list[n];el('p','Завдання '+(n+1)+' із '+list.length,'',c);el('h3',q[0],'',c);const box=el('div','','col',c);
+const answers=j===4?['✅ Факт','❌ Фейк']:q[1],right=j===4?(q[1]?0:1):q[2];
+const bs=answers.map((a,x)=>btn(a,box,()=>{bs.forEach(b=>b.disabled=true);bs[right].className='ok';if(x===right)score++;else bs[x].className='no';
+el('p',(x===right?'Чудово! ':'Подумай: правильну відповідь виділено зеленим. ')+(j===3?q[3]:j===4?q[2]:''),'',c);
+btn('Далі',c,()=>{if(++n<list.length)next();else{c.remove();finish(score,list.length)}},'main')}))})()}
+function words(list,c,finish){
+let g;const N=9;
+while(!g){const t=Array(81).fill('');if(list.every(w=>{for(let a=0;a<200;a++){const v=Math.random()<.5,x=Math.random()*(v?N:N-w.length+1)|0,y=Math.random()*(v?N-w.length+1:N)|0;const id=[...w].map((_,k)=>(y+(v?k:0))*N+x+(v?0:k));if(id.every((p,k)=>!t[p]||t[p]===w[k])){id.forEach((p,k)=>t[p]=w[k]);return true}}return false}))g=t}
+const abc='АБВГДЕЖЗИІКЛМНОПРСТУФХЦЧШЮЯ';g=g.map(l=>l||abc[Math.random()*abc.length|0]);
+el('p','Знайди слова (зліва направо або згори вниз). Натисни першу, а потім останню літеру слова.','',c);
+const info=el('p',list.join(', '),'',c),grid=el('div','','grid',c),found=new Set();let start=null;
+const cells=g.map((l,p)=>btn(l,grid,()=>{
+if(start===null){start=p;cells[p].classList.add('sel');return}
+const a=start,d=p-a,step=d>0&&d<N&&(a/N|0)===(p/N|0)?1:d>0&&d%N===0?N:0;start=null;if(!found.has('c'+a))cells[a].classList.remove('sel');
+if(!step)return;const id=[];for(let k=a;k<=p;k+=step)id.push(k);const w=id.map(k=>g[k]).join('');
+if(list.includes(w)&&!found.has(w)){found.add(w);id.forEach(k=>{found.add('c'+k);cells[k].classList.add('sel')});info.textContent='Залишилося: '+(list.filter(x=>!found.has(x)).join(', ')||'нічого!');if(list.every(x=>found.has(x)))finish(list.length,list.length)}}))}
+map();
+</script>
+</body>
+</html>
